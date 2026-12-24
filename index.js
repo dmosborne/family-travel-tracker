@@ -108,6 +108,26 @@ app.post("/new", async (req, res) => {
   res.redirect("/");
 });
 
+app.get("/", async (req, res) => {
+  console.time("Homepage loading");
+
+  try {
+    console.time("Database query");
+
+    // Your existing homepage database queries go here
+
+    console.timeEnd("Database query");
+
+    // Your existing res.render() goes here
+
+    console.timeEnd("Homepage loading");
+
+  } catch (error) {
+    console.error("Homepage error:", error);
+    res.status(500).send("Unable to load homepage");
+  }
+});
+
 app.listen(port, "0.0.0.0", () => {
   console.log(`Server running on port ${port}`);
 });
